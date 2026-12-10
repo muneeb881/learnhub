@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LearnHub | Sign Up</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+
+    <!-- CSS -->
+
+    <style>
+
+        /* RESET */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            padding: 20px;
+        }
+
+
+        /* CONTAINER */
+
+        .container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+
+        /* SIGNUP BOX */
+
+        .login-box {
+            width: 420px;
+            max-width: 100%;
+            background: rgba(255, 255, 255, .12);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, .2);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .2);
+            animation: fadeUp .7s ease;
+        }
+
+
+        /* ANIMATION */
+
+        @keyframes fadeUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* LOGO */
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h2 {
+            color: #fff;
+            font-size: 34px;
+            font-weight: 700;
+        }
+
+        .logo p {
+            color: #eee;
+            margin-top: 8px;
+        }
+
+
+        /* INPUT */
+
+        .input-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-box .input-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #fff;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 15px 45px 15px 48px;
+            border: 1px solid rgba(255, 255, 255, .2);
+            outline: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, .15);
+            color: #fff;
+            font-size: 15px;
+            transition: .3s;
+        }
+
+        .input-box input:focus {
+            border-color: #fff;
+            background: rgba(255, 255, 255, .2);
+        }
+
+        .input-box input::placeholder {
+            color: #ddd;
+        }
+
+
+        /* PASSWORD EYE */
+
+        .toggle-password,
+        .toggle-confirm {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #fff;
+            cursor: pointer;
+            font-size: 17px;
+            transition: .3s;
+            z-index: 2;
+        }
+
+        .toggle-password:hover,
+        .toggle-confirm:hover {
+            color: #ddd;
+        }
+
+
+        /* BUTTON */
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #fff;
+            color: #4f46e5;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: #f3f3f3;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
+        }
+
+
+        /* BOTTOM TEXT */
+
+        .bottom-text {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .bottom-text p {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .bottom-text a {
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .bottom-text a:hover {
+            text-decoration: underline;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+
+        /* RESPONSIVE */
+
+        @media(max-width: 768px) {
+
+            .login-box {
+                width: 90%;
+                padding: 30px;
+            }
+
+            .logo h2 {
+                font-size: 30px;
+            }
+
+        }
+
+
+        @media(max-width: 480px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .login-box {
+                width: 100%;
+                padding: 25px 18px;
+                border-radius: 15px;
+            }
+
+            .logo h2 {
+                font-size: 26px;
+            }
+
+            .input-box input {
+                font-size: 14px;
+                padding: 14px 42px 14px 48px;
+            }
+
+            .btn {
+                font-size: 15px;
+                padding: 13px;
+            }
+
+        }
+
+
+        @media(max-width: 360px) {
+
+            .login-box {
+                padding: 20px 15px;
+            }
+
+            .logo h2 {
+                font-size: 22px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="container">
+
+        <div class="login-box">
+
+
+            <!-- LOGO -->
+
+            <div class="logo">
+
+                <h2>LearnHub</h2>
+
+                <p>Create Your Account 🚀</p>
+
+            </div>
+
+
+            <!-- SIGNUP FORM -->
+
+            <form id="signupForm">
+
+
+                <!-- FULL NAME -->
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-user input-icon"></i>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="Full Name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-envelope input-icon"></i>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Email Address"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-lock input-icon"></i>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Password"
+                        minlength="6"
+                        required
+                    >
+
+                    <i
+                        class="fa-solid fa-eye toggle-password"
+                        id="togglePassword"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Show password"
+                    ></i>
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-lock input-icon"></i>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm Password"
+                        minlength="6"
+                        required
+                    >
+
+                    <i
+                        class="fa-solid fa-eye toggle-confirm"
+                        id="toggleConfirm"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Show confirm password"
+                    ></i>
+
+                </div>
+
+
+                <!-- SIGNUP BUTTON -->
+
+                <button class="btn" type="submit">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    Create Account
+
+                </button>
+
+
+            </form>
+
+
+            <!-- BOTTOM LINKS -->
+
+            <div class="bottom-text">
+
+                <p>
+
+                    Already have an account?
+
+                    <a href="login.html">
+                        Login
+                    </a>
+
+                </p>
+
+                <a href="index.html" class="back">
+
+                    ← Back to Home
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+
+        // ============================
+        // 1. PASSWORD SHOW / HIDE
+        // ============================
+
+        const password = document.getElementById("password");
+
+        const confirmPassword = document.getElementById("confirmPassword");
+
+        const togglePassword = document.getElementById("togglePassword");
+
+        const toggleConfirm = document.getElementById("toggleConfirm");
+
+
+        // Password toggle
+
+        function toggleInput(input, icon) {
+
+            if (input.type === "password") {
+
+                input.type = "text";
+
+                icon.classList.remove("fa-eye");
+
+                icon.classList.add("fa-eye-slash");
+
+                icon.setAttribute("aria-label", "Hide password");
+
+            } else {
+
+                input.type = "password";
+
+                icon.classList.remove("fa-eye-slash");
+
+                icon.classList.add("fa-eye");
+
+                icon.setAttribute("aria-label", "Show password");
+
+            }
+
+        }
+
+
+        togglePassword.addEventListener("click", function() {
+
+            toggleInput(password, togglePassword);
+
+        });
+
+
+        toggleConfirm.addEventListener("click", function() {
+
+            toggleInput(confirmPassword, toggleConfirm);
+
+        });
+
+
+        // Keyboard support
+
+        [togglePassword, toggleConfirm].forEach(function(icon) {
+
+            icon.addEventListener("keydown", function(event) {
+
+                if (event.key === "Enter" || event.key === " ") {
+
+                    event.preventDefault();
+
+                    icon.click();
+
+                }
+
+            });
+
+        });
+
+
+
+        // ============================
+        // 2. SIGNUP FORM VALIDATION
+        // ============================
+
+        const form = document.getElementById("signupForm");
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+
+            const name = document.getElementById("fullName").value.trim();
+
+            const email = document.getElementById("email").value.trim();
+
+            const passwordValue = password.value;
+
+            const confirmValue = confirmPassword.value;
+
+
+            if (!name || !email || !passwordValue || !confirmValue) {
+
+                alert("Please fill all fields.");
+
+                return;
+
+            }
+
+
+            if (passwordValue.length < 6) {
+
+                alert("Password must be at least 6 characters.");
+
+                return;
+
+            }
+
+
+            if (passwordValue !== confirmValue) {
+
+                alert("❌ Passwords do not match!");
+
+                return;
+
+            }
+
+
+            alert("🎉 Account Created Successfully!");
+
+
+            form.reset();
+
+
+            password.type = "password";
+
+            confirmPassword.type = "password";
+
+
+            togglePassword.classList.remove("fa-eye-slash");
+
+            togglePassword.classList.add("fa-eye");
+
+
+            toggleConfirm.classList.remove("fa-eye-slash");
+
+            toggleConfirm.classList.add("fa-eye");
+
+
+            window.location.href = "login.html";
+
+
+        });
+
+
+        // ============================
+        // 3. CONSOLE MESSAGE
+        // ============================
+
+        console.log("LearnHub Signup Page Loaded Successfully!");
+
+    </script>
+
+
+</body>
+
+</html>

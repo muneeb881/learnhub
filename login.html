@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LearnHub | Login</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+    <style>
+
+        /* RESET */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            padding: 20px;
+        }
+
+        /* CONTAINER */
+
+        .container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* LOGIN BOX */
+
+        .login-box {
+            width: 420px;
+            max-width: 100%;
+            background: rgba(255, 255, 255, .12);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, .2);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .2);
+            animation: fadeUp .7s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* LOGO */
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h2 {
+            color: #fff;
+            font-size: 34px;
+            font-weight: 700;
+        }
+
+        .logo p {
+            color: #eee;
+            margin-top: 8px;
+        }
+
+        /* INPUT */
+
+        .input-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-box .input-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #fff;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 15px 45px 15px 48px;
+            border: 1px solid rgba(255, 255, 255, .2);
+            outline: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, .15);
+            color: #fff;
+            font-size: 15px;
+            transition: .3s;
+        }
+
+        .input-box input:focus {
+            border-color: #fff;
+            background: rgba(255, 255, 255, .2);
+        }
+
+        .input-box input::placeholder {
+            color: #ddd;
+        }
+
+        /* PASSWORD EYE */
+
+        .toggle-password {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #fff;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        /* OPTIONS */
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            color: #fff;
+            font-size: 13px;
+            gap: 10px;
+        }
+
+        .options label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .options input {
+            accent-color: #fff;
+        }
+
+        .options a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .options a:hover {
+            text-decoration: underline;
+        }
+
+        /* BUTTON */
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #fff;
+            color: #4f46e5;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: #f3f3f3;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
+        }
+
+        /* BOTTOM */
+
+        .bottom-text {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .bottom-text p {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .bottom-text a {
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .bottom-text a:hover {
+            text-decoration: underline;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 480px) {
+
+            .login-box {
+                width: 100%;
+                padding: 30px 20px;
+            }
+
+            .logo h2 {
+                font-size: 28px;
+            }
+
+            .options {
+                flex-wrap: wrap;
+                font-size: 12px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="login-box">
+
+            <!-- LOGO -->
+
+            <div class="logo">
+
+                <h2>LearnHub</h2>
+
+                <p>Welcome Back 👋</p>
+
+            </div>
+
+
+            <!-- LOGIN FORM -->
+
+            <form id="loginForm">
+
+                <!-- EMAIL -->
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-envelope input-icon"></i>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Email Address"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-lock input-icon"></i>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Password"
+                        required
+                    >
+
+                    <i
+                        class="fa-solid fa-eye toggle-password"
+                        id="togglePassword"
+                        aria-label="Show password"
+                        role="button"
+                        tabindex="0"
+                    ></i>
+
+                </div>
+
+
+                <!-- OPTIONS -->
+
+                <div class="options">
+
+                    <label>
+
+                        <input type="checkbox" id="rememberMe">
+
+                        Remember Me
+
+                    </label>
+
+                    <a href="#" id="forgotPassword">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button type="submit" class="btn">
+
+                    <i class="fa-solid fa-right-to-bracket"></i>
+
+                    Login
+
+                </button>
+
+            </form>
+
+
+            <!-- BOTTOM LINKS -->
+
+            <div class="bottom-text">
+
+                <p>
+                    Don't have an account?
+
+                    <a href="signup.html">Sign Up</a>
+                </p>
+
+                <a href="index.html" class="back">
+                    ← Back to Home
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // ==========================
+        // 1. SHOW / HIDE PASSWORD
+        // ==========================
+
+        const password = document.getElementById("password");
+
+        const togglePassword = document.getElementById("togglePassword");
+
+        function togglePasswordVisibility() {
+
+            if (password.type === "password") {
+
+                password.type = "text";
+
+                togglePassword.classList.remove("fa-eye");
+
+                togglePassword.classList.add("fa-eye-slash");
+
+                togglePassword.setAttribute("aria-label", "Hide password");
+
+            } else {
+
+                password.type = "password";
+
+                togglePassword.classList.remove("fa-eye-slash");
+
+                togglePassword.classList.add("fa-eye");
+
+                togglePassword.setAttribute("aria-label", "Show password");
+
+            }
+
+        }
+
+        togglePassword.addEventListener("click", togglePasswordVisibility);
+
+        togglePassword.addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter" || event.key === " ") {
+
+                event.preventDefault();
+
+                togglePasswordVisibility();
+
+            }
+
+        });
+
+
+        // ==========================
+        // 2. LOGIN FORM
+        // ==========================
+
+        const form = document.getElementById("loginForm");
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+
+            const passwordValue = password.value.trim();
+
+            const rememberMe = document.getElementById("rememberMe").checked;
+
+            if (!email || !passwordValue) {
+
+                alert("Please enter your email and password.");
+
+                return;
+
+            }
+
+            if (rememberMe) {
+
+                localStorage.setItem("learnhubEmail", email);
+
+            } else {
+
+                localStorage.removeItem("learnhubEmail");
+
+            }
+
+            alert("Login form submitted successfully!");
+
+            window.location.href = "index.html";
+
+        });
+
+
+        // ==========================
+        // 3. REMEMBER EMAIL
+        // ==========================
+
+        window.addEventListener("DOMContentLoaded", function() {
+
+            const savedEmail = localStorage.getItem("learnhubEmail");
+
+            if (savedEmail) {
+
+                document.getElementById("email").value = savedEmail;
+
+                document.getElementById("rememberMe").checked = true;
+
+            }
+
+        });
+
+
+        // ==========================
+        // 4. FORGOT PASSWORD
+        // ==========================
+
+        document.getElementById("forgotPassword").addEventListener("click", function(event) {
+
+            event.preventDefault();
+
+            alert("Please contact LearnHub support to reset your password.");
+
+        });
+
+
+        // ==========================
+        // 5. CONSOLE MESSAGE
+        // ==========================
+
+        console.log("LearnHub Login Page Loaded Successfully!");
+
+    </script>
+
+</body>
+
+</html>
